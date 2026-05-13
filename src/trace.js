@@ -9,6 +9,12 @@
 const dgram = require('node:dgram');
 const util = require('node:util');
 
+// ANSI color codes (same as output.js)
+const RESET = '\x1b[0m';
+const YELLOW = '\x1b[33m';
+const CYAN = '\x1b[36m';
+const RED = '\x1b[31m';
+
 // Root nameservers (hard-coded bootstrap)
 const ROOT_SERVERS = [
   { ip: '198.41.0.4', name: 'a.root-servers.net' },
