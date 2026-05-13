@@ -1,0 +1,130 @@
+#!/usr/bin/env node
+/**
+ * dns-probe - Advanced DNS lookup and diagnostic tool
+ * Entry point for the CLI executable
+ */
+
+const { parseArgs } = require('node:util');
+const { runProbe } = require('../src/index.js');
+
+// Parse CLI arguments
+const { values, positionals } = parseArgs({
+  options: {
+    type: {
+      type: 'string',
+      short: 't',
+      default: 'A',
+      description: 'DNS record type (A, AAAA, MX, TXT, NS, CNAME, SOA, PTR, SRV, DNSKEY)',
+    },
+    server: {
+      type: 'string',
+      short: 's',
+      description: 'DNS server to query (IP address)',
+    },
+    port: {
+      type: 'string',
+      short: 'p',
+      default: '53',
+      description: 'DNS server port',
+    },
+    timeout: {
+      type: 'string',
+      short: 'T',
+      default: '5000',
+      description: 'Query timeout in milliseconds',
+    },
+    count: {
+      type: 'string',
+      short: 'c',
+      default: '1',
+      description: 'Number of queries to send',
+    },
+    verbose: {
+      type: 'boolean',
+      short: 'v',
+      default: false,
+      description: 'Verbose output with detailed timing',
+    },
+    json: {
+      type: 'boolean',
+      short: 'j',
+      default: false,
+      description: 'Output results as JSON',
+    },
+    trace: {
+      type: 'boolean',
+      short: 'x',
+      default: false,
+      description: 'Trace DNS resolution path (dig +trace style)',
+    },
+    edns: {
+      type: 'boolean',
+      short: 'e',
+      default: false,
+      description: 'Enable EDNS client subnet',
+    },
+    dnssec: {
+      type: 'boolean',
+      short: 'd',
+      default: false,
+      description: 'Request DNSSEC records',
+    },
+    'short': {
+      type: 'boolean',
+      default: false,
+      description: 'Short output (answers only)',
+    },
+    'help': {
+      type: 'boolean',
+      short: 'h',
+      default: false,
+    },
+  },
+  allowPositionals: true,
+  strict: true,
+});
+
+// Show help
+if (values.help || positionals.length === 0) {
+  const bin = require('path').basename(process.argv[1]);
+  console.log(`
+DNS Probe — Advanced DNS Lookup & Diagnostic Tool
+https://github.com/chensu1234/dns-probe
+
+USAGE
+  ${bin} [OPTIONS] <domain> [domain...]
+
+OPTIONS
+  -t, --type <type>     DNS record type (default: A)
+  -s, --server <ip>     DNS server to query
+  -p, --port <port>     DNS server port (default: 53)
+  -T, --timeout <ms>    Query timeout in ms (default: 5000)
+  -c, --count <n>       Number of queries (default: 1)
+  -v, --verbose         Verbose output with timing
+  -j, --json            JSON output
+  -x, --trace           Trace DNS resolution path
+  -e, --edns            Enable EDNS client subnet
+  -d, --dnssec          Request DNSSEC records
+      --short           Short output (answers only)
+  -h, --help            Show this help
+
+RECORD TYPES
+  A, AAAA, MX, TXT, NS, CNAME, SOA, PTR, SRV, DNSKEY, DS, TLSA, CAA, NAPTR
+
+EXAMPLES
+  ${bin} example.com
+  ${bin} -t MX example.com
+  ${bin} -t AAAA -v example.com
+  ${bin} -s 8.8.8.8 -t MX example.com
+  ${bin} --dnssec example.com
+  ${bin} --trace example.com
+  ${bin} -j example.com | jq .
+  `);
+  process.exit(0);
+}
+
+// Run the probe
+runProbe(positionals, values).catch((err) => {
+  console.error(`Error: ${err.message}`);
+  process.exit(2);
+});

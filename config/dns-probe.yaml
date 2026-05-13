@@ -1,0 +1,23 @@
+# Default configuration for dns-probe
+# CLI arguments override these values
+
+# DNS server (IP address)
+server: 8.8.8.8
+
+# DNS server port
+port: 53
+
+# Query timeout in milliseconds
+timeout: 5000
+
+# Default record type
+type: A
+
+# Number of queries per domain
+count: 1
+
+# Verbose output (timing, flags, sections)
+verbose: false
+
+# Output format: text | json
+format: text

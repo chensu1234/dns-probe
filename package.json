@@ -1,0 +1,34 @@
+{
+  "name": "dns-probe",
+  "version": "1.0.0",
+  "description": "Advanced DNS lookup and diagnostic tool with structured output",
+  "main": "src/index.js",
+  "bin": {
+    "dns-probe": "./bin/dns-probe"
+  },
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "node --test tests/*.test.js",
+    "lint": "eslint src/",
+    "probe": "node src/index.js"
+  },
+  "keywords": [
+    "dns",
+    "lookup",
+    "dig",
+    "diagnostic",
+    "network",
+    "tool",
+    "dnssec",
+    "resolver"
+  ],
+  "author": "chensu1234",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "yaml": "^2.3.4"
+  },
+  "devDependencies": {}
+}
